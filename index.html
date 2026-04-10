@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trini AI • Google</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500&amp;display=swap');
+        
+        :root {
+            --trini-red: #e31b2b;
+            --trini-black: #1a1a1a;
+            --trini-white: #f8f8f8;
+        }
+        
+        body {
+            font-family: 'Product Sans', system-ui, -apple-system, sans-serif;
+        }
+        
+        .google-logo {
+            font-size: 5.5rem;
+            font-weight: 400;
+            letter-spacing: -4px;
+        }
+        
+        .trini-g {
+            color: #e31b2b;
+        }
+        .trini-r {
+            color: #1a1a1a;
+        }
+        .trini-i {
+            color: #e31b2b;
+        }
+        .trini-n {
+            color: #1a1a1a;
+        }
+        .trini-i2 {
+            color: #e31b2b;
+        }
+        .trini-a {
+            color: #1a1a1a;
+        }
+        
+        .search-bar {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .search-bar:focus-within {
+            box-shadow: 0 4px 20px rgba(227, 27, 43, 0.3);
+        }
+        
+        .result-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .flag-strip {
+            background: linear-gradient(90deg, #e31b2b 33%, #fff 33%, #fff 66%, #1a1a1a 66%);
+        }
+    </style>
+</head>
+<body class="bg-[#f8f8f8] min-h-screen text-[#1a1a1a]">
+    <!-- HEADER -->
+    <header class="flag-strip h-12 flex items-center px-6 text-sm sticky top-0 z-50 shadow-sm">
+        <div class="flex-1 flex items-center gap-6">
+            <a href="#" onclick="showHome()" class="hover:underline flex items-center gap-1 font-medium">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Trini AI
+            </a>
+            <a href="#" onclick="fakeTabClick('images')" class="hover:underline">Images</a>
+            <a href="#" onclick="fakeTabClick('news')" class="hover:underline">News</a>
+            <a href="#" onclick="fakeTabClick('maps')" class="hover:underline">Trini Maps</a>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <!-- Trini flair -->
+            <div class="text-xs bg-white px-3 py-1 rounded-full border border-black flex items-center gap-1 shadow-sm">
+                <span class="text-[#e31b2b]">🇹🇹</span>
+                <span class="font-medium">Lime Mode On</span>
+            </div>
+            
+            <button onclick="toggleAPIKeyModal()" 
+                    class="flex items-center gap-2 bg-white hover:bg-gray-100 px-4 h-9 rounded-3xl text-sm font-medium border border-[#e31b2b]/30 hover:border-[#e31b2b]">
+                <i class="fa-solid fa-key"></i>
+                API Key
+            </button>
+            
+            <a href="https://github.com/yourusername/trini-ai-google" target="_blank"
+               class="flex items-center justify-center w-9 h-9 hover:bg-gray-200 rounded-full">
+                <i class="fa-brands fa-github text-xl"></i>
+            </a>
+            
+            <div class="w-8 h-8 bg-[#e31b2b] text-white rounded-full flex items-center justify-center font-bold text-lg cursor-pointer" onclick="showProfile()">
+                A
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="max-w-[720px] mx-auto pt-40 px-4">
+        <div class="flex justify-center mb-8">
+            <div class="google-logo flex items-baseline">
+                <span class="trini-g">T</span>
+                <span class="trini-r">r</span>
+                <span class="trini-i">i</span>
+                <span class="trini-n">n</span>
+                <span class="trini-i2">i</span>
+                <span class="trini-a"> </span>
+                <span class="text-[#4285f4]">A</span>
+                <span class="text-[#ea4335]">I</span>
+                <span class="text-[#fbbc05]"> </span>
+                <span class="text-[#34a853]">G</span>
+                <span class="text-[#4285f4]">o</span>
+                <span class="text-[#ea4335]">o</span>
+                <span class="text-[#fbbc05]">g</span>
+                <span class="text-[#34a853]">l</span>
+                <span class="text-[#4285f4]">e</span>
+            </div>
+        </div>
+        
+        <div class="text-center mb-3 text-sm font-medium text-[#e31b2b] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-robot"></i>
+            POWERED BY GROK • xAI
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="relative max-w-[582px] mx-auto">
+            <form id="search-form" onsubmit="handleSearch(event)" class="search-bar bg-white border border-gray-300 hover:border-gray-400 rounded-3xl h-14 flex items-center px-6 shadow-sm">
+                <i class="fa-solid fa-magnifying-glass text-[#9aa0a6] text-2xl mr-4"></i>
+                <input 
+                    id="search-input"
+                    type="text" 
+                    placeholder="Search anything... (Trini AI style 🔥)"
+                    class="flex-1 outline-none text-lg placeholder:text-[#9aa0a6]"
+                    autocomplete="off">
+                <button type="submit" class="ml-3 text-[#e31b2b]">
+                    <i class="fa-solid fa-arrow-right text-2xl"></i>
+                </button>
+            </form>
+            
+            <!-- Mic + Trini button -->
+            <div class="absolute right-6 top-1/2 -translate-y-1/2 flex gap-4">
+                <button onclick="fakeVoiceSearch()" class="text-[#4285f4] hover:scale-110 transition">
+                    <i class="fa-solid fa-microphone text-2xl"></i>
+                </button>
+                <button onclick="feelingTrini()" 
+                        class="px-6 py-1 bg-[#e31b2b] hover:bg-[#c41824] text-white text-sm font-medium rounded-3xl flex items-center gap-2 transition">
+                    <i class="fa-solid fa-fire"></i>
+                    I'M FEELING TRINI
+                </button>
+            </div>
+        </div>
+        
+        <p class="text-center text-xs text-gray-500 mt-8">
+            Built with ❤️ for Trinidad &amp; Tobago • Backed by Grok 4.20
+        </p>
+    </div>
+
+    <!-- RESULTS PAGE -->
+    <div id="results-page" class="hidden max-w-[720px] mx-auto pt-6 px-4">
+        <div class="flex items-center gap-4 mb-8">
+            <button onclick="showHome()" class="flex items-center text-[#e31b2b] hover:underline">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back
+            </button>
+            
+            <div onclick="showHome()" class="google-logo flex items-baseline text-4xl cursor-pointer">
+                <span class="trini-g">T</span><span class="trini-r">r</span><span class="trini-i">i</span><span class="trini-n">n</span><span class="trini-i2">i</span><span class="trini-a"> </span>
+                <span class="text-[#4285f4]">A</span><span class="text-[#ea4335]">I</span>
+            </div>
+            
+            <form onsubmit="handleSearch(event)" class="flex-1 max-w-[582px]">
+                <div class="search-bar bg-white border border-gray-300 rounded-3xl h-12 flex items-center px-5">
+                    <i class="fa-solid fa-magnifying-glass text-[#9aa0a6]"></i>
+                    <input id="results-input" type="text" class="flex-1 outline-none ml-3 text-lg">
+                    <button type="submit" class="text-[#e31b2b]"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </form>
+        </div>
+        
+        <div id="results-content">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- API KEY MODAL -->
+    <div id="api-modal" onclick="if(event.target.id === 'api-modal') hideAPIKeyModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white rounded-3xl max-w-md w-full mx-4 p-8 shadow-2xl">
+            <h2 class="text-2xl font-medium mb-2">🔑 Your xAI Grok API Key</h2>
+            <p class="text-sm text-gray-600 mb-6">
+                Get it free at <a href="https://console.x.ai" target="_blank" class="text-[#e31b2b] underline">console.x.ai</a><br>
+                (Your key stays only in your browser)
+            </p>
+            
+            <input id="api-key-input" 
+                   type="password" 
+                   placeholder="gsk_xxxxxxxxxxxxxxxx"
+                   class="w-full border border-gray-300 focus:border-[#e31b2b] rounded-2xl px-5 py-4 text-lg outline-none">
+            
+            <div class="flex gap-3 mt-8">
+                <button onclick="hideAPIKeyModal()" 
+                        class="flex-1 py-4 text-sm font-medium border border-gray-300 rounded-2xl hover:bg-gray-50">
+                    CANCEL
+                </button>
+                <button onclick="saveAPIKey()" 
+                        class="flex-1 py-4 text-sm font-medium bg-[#e31b2b] text-white rounded-2xl hover:bg-[#c41824]">
+                    SAVE KEY
+                </button>
+            </div>
+            
+            <p class="text-xs text-gray-400 mt-6 text-center">
+                For public use: Deploy with a backend proxy (ask me for the code)
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: { extend: {} }
+            }
+        }
+        
+        // Current API key (stored in localStorage)
+        let API_KEY = localStorage.getItem('trini_grok_key') || '';
+        
+        // Model to use (Grok 4.20 reasoning - perfect for search)
+        const MODEL = 'grok-4.20-0309-reasoning';
+        
+        function saveAPIKey() {
+            const input = document.getElementById('api-key-input').value.trim();
+            if (input) {
+                API_KEY = input;
+                localStorage.setItem('trini_grok_key', input);
+                hideAPIKeyModal();
+                alert('✅ Grok API key saved! You can now search the universe Trini style 🔥');
+            } else {
+                alert('Please enter your xAI API key');
+            }
+        }
+        
+        function toggleAPIKeyModal() {
+            document.getElementById('api-modal').classList.toggle('hidden');
+            document.getElementById('api-key-input').value = API_KEY;
+        }
+        
+        function hideAPIKeyModal() {
+            document.getElementById('api-modal').classList.add('hidden');
+        }
+        
+        function showHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('results-page').classList.add('hidden');
+        }
+        
+        function showResults(query) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('results-page').classList.remove('hidden');
+            
+            // Set results search bar
+            document.getElementById('results-input').value = query;
+            
+            const content = document.getElementById('results-content');
+            content.innerHTML = `
+                <div class="mb-6">
+                    <p class="text-sm text-gray-500">Trini AI • Powered by Grok 4.20</p>
+                    <h1 class="text-4xl font-light tracking-tight">"${query}"</h1>
+                </div>
+                
+                <div id="loading" class="flex items-center gap-3 text-[#e31b2b]">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl"></i>
+                    <span class="font-medium">Calling Grok in the cloud... 🇹🇹</span>
+                </div>
+                
+                <div id="answer" class="hidden result-card bg-white border border-gray-200 rounded-3xl p-8 shadow-sm"></div>
+            `;
+            
+            // Call Grok API
+            callGrokAPI(query);
+        }
+        
+        async function callGrokAPI(query) {
+            if (!API_KEY) {
+                document.getElementById('loading').innerHTML = `
+                    <div class="text-red-600 font-medium">⚠️ No API key! Click the key icon above to add your xAI Grok key.</div>
+                `;
+                return;
+            }
+            
+            const loadingEl = document.getElementById('loading');
+            const answerEl = document.getElementById('answer');
+            
+            try {
+                const response = await fetch('https://api.x.ai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: MODEL,
+                        messages: [
+                            {
+                                role: "system",
+                                content: `You are Trini AI — the coolest, most truthful search engine in the Caribbean, powered by Grok 4.20 from xAI. 
+                                Always respond like a Google search result but way better: 
+                                - Start with a bold, direct answer 
+                                - Give key facts, stats, and links when possible
+                                - Add a little Trini flavor (fun, honest, no corporate fluff)
+                                - Use markdown for readability
+                                - Keep it concise yet complete`
+                            },
+                            {
+                                role: "user",
+                                content: query
+                            }
+                        ],
+                        temperature: 0.7,
+                        max_tokens: 2048
+                    })
+                });
+                
+                if (!response.ok) throw new Error('API error');
+                
+                const data = await response.json();
+                const grokReply = data.choices[0].message.content;
+                
+                // Render beautiful results
+                loadingEl.classList.add('hidden');
+                answerEl.classList.remove('hidden');
+                answerEl.innerHTML = `
+                    <div class="prose prose-lg max-w-none">
+                        ${grokReply}
+                    </div>
+                    <div class="mt-8 pt-6 border-t flex items-center justify-between text-xs text-gray-400">
+                        <div>Powered by <span class="font-semibold text-[#e31b2b]">Grok • xAI</span></div>
+                        <div class="flex items-center gap-4">
+                            <span onclick="window.open('https://x.ai', '_blank')" class="cursor-pointer hover:text-black">x.ai</span>
+                            <span class="text-[#e31b2b]">🇹🇹 Trini AI • Built for you</span>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (err) {
+                loadingEl.innerHTML = `
+                    <div class="text-red-600">❌ Something went wrong with Grok. Check your API key or try again.</div>
+                    <button onclick="callGrokAPI('${query}')" class="mt-4 text-sm bg-[#e31b2b] text-white px-6 py-2 rounded-2xl">Retry</button>
+                `;
+                console.error(err);
+            }
+        }
+        
+        function handleSearch(e) {
+            e.preventDefault();
+            const input = document.getElementById('search-input') || document.getElementById('results-input');
+            const query = input.value.trim();
+            if (query) {
+                showResults(query);
+            }
+        }
+        
+        function fakeVoiceSearch() {
+            const messages = [
+                "Yuh good? What yuh searching for today?",
+                "Speak yuh mind, Trini style!",
+                "Mic check... 1, 2, 3... 🎤"
+            ];
+            alert(messages[Math.floor(Math.random() * messages.length)] + "\n\n(Real voice search coming in v2 🔥)");
+        }
+        
+        function feelingTrini() {
+            const funQueries = [
+                "Best doubles in Trinidad right now",
+                "Carnival 2027 dates and fetes",
+                "Why Trinis are the best people on earth",
+                "Current oil price and what it means for Trinidad",
+                "Best soca 2026"
+            ];
+            const random = funQueries[Math.floor(Math.random() * funQueries.length)];
+            document.getElementById('search-input').value = random;
+            showResults(random);
+        }
+        
+        function fakeTabClick(tab) {
+            const messages = {
+                images: "🖼️ Image search powered by Grok Imagine coming soon!",
+                news: "📰 Real-time news via Grok tools — Trini edition!",
+                maps: "🗺️ Trini Maps? We mapping the whole Caribbean with Grok!"
+            };
+            alert(messages[tab] + "\n\n(Full features dropping soon — this is already 🔥)");
+        }
+        
+        function showProfile() {
+            alert("👋 Welcome to Trini AI Google!\n\nYou're signed in as ALLSAUCE 🔥\n\nxAI + Trini = Unstoppable");
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            initTailwind();
+            console.log('%c🚀 Trini AI Google is LIVE and powered by Grok!', 'color:#e31b2b; font-size:18px; font-weight:bold');
+            
+            // Welcome message for first time
+            if (!localStorage.getItem('trini_grok_key')) {
+                setTimeout(() => {
+                    if (confirm('Welcome to Trini AI Google! 🔥\n\nReady to connect to Grok? Click OK to add your free xAI API key now.')) {
+                        toggleAPIKeyModal();
+                    }
+                }, 1200);
+            }
+            
+            console.log('✅ Full GitHub-ready single-file app created');
+        };
+    </script>
+</body>
+</html>
+```​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​
